@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fashion Fuel</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#111;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#ff9800;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff9800;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:url('https://i.ibb.co/99NBnVfk/Screenshot-20260519-113307-2.jpg') center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:25px;
+color:#ddd;
+}
+
+.btn{
+padding:14px 35px;
+background:#ff9800;
+border:none;
+color:white;
+font-size:18px;
+cursor:pointer;
+border-radius:40px;
+transition:0.3s;
+text-decoration:none;
+}
+
+.btn:hover{
+background:white;
+color:black;
+transform:scale(1.05);
+}
+
+/* PRODUCTS */
+
+.products{
+padding:120px 5%;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+}
+
+.carousel{
+display:flex;
+gap:25px;
+overflow-x:auto;
+scrollbar-width:none;
+padding-bottom:20px;
+}
+
+.carousel::-webkit-scrollbar{
+display:none;
+}
+
+.card{
+min-width:300px;
+background:#1b1b1b;
+border-radius:20px;
+overflow:hidden;
+transition:0.4s;
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:350px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h3{
+margin-bottom:10px;
+font-size:24px;
+}
+
+.price{
+font-size:22px;
+color:#ff9800;
+margin-bottom:15px;
+}
+
+.add-btn{
+width:100%;
+padding:12px;
+border:none;
+background:#ff9800;
+color:white;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.add-btn:hover{
+background:white;
+color:black;
+}
+
+/* CART */
+
+.cart-icon{
+position:fixed;
+right:20px;
+bottom:90px;
+background:#ff9800;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:24px;
+cursor:pointer;
+z-index:999;
+}
+
+.cart-count{
+position:absolute;
+top:-5px;
+right:-5px;
+background:red;
+width:22px;
+height:22px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:12px;
+}
+
+.cart{
+position:fixed;
+top:0;
+right:-100%;
+width:350px;
+height:100%;
+background:#1b1b1b;
+padding:20px;
+transition:0.4s;
+overflow-y:auto;
+z-index:1001;
+}
+
+.cart.active{
+right:0;
+}
+
+.cart h2{
+margin-bottom:20px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+border-bottom:1px solid #333;
+padding-bottom:10px;
+}
+
+.qty-btn{
+padding:3px 8px;
+background:#ff9800;
+border:none;
+color:white;
+cursor:pointer;
+margin:0 5px;
+}
+
+.remove-btn{
+background:red;
+border:none;
+padding:5px 10px;
+color:white;
+cursor:pointer;
+}
+
+.total{
+font-size:22px;
+margin:20px 0;
+}
+
+/* FORM */
+
+form input,
+form textarea{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border:none;
+border-radius:8px;
+background:#333;
+color:white;
+}
+
+.send-btn{
+width:100%;
+padding:14px;
+background:#ff9800;
+border:none;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:32px;
+color:white;
+text-decoration:none;
+z-index:999;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+.card{
+min-width:260px;
+}
+
+.cart{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<div class="logo">Fashion Fuel</div>
+
+<div>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Fashion Fuel</h1>
+
+<p>Best Prices, Trusted Quality Official Working Clothes</p>
+
+<a href="#products" class="btn">Shop Now</a>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+<h2 class="section-title">Official Shirts Collection</h2>
+
+<div class="carousel">
+
+<!-- CARD 1 -->
+
+<div class="card">
+
+<img src="https://i.ibb.co/7Jk9Lmk8/Screenshot-20260519-101812-2.jpg">
+
+<div class="card-content">
+
+<h3>Classic Office Shirt</h3>
+
+<div class="price">₹499</div>
+
+<button class="add-btn" onclick="addToCart('Classic Office Shirt',499)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="card">
+
+<img src="https://i.ibb.co/HDfZ8QQS/Screenshot-20260519-102159-2.jpg">
+
+<div class="card-content">
+
+<h3>Formal White Shirt</h3>
+
+<div class="price">₹499</div>
+
+<button class="add-btn" onclick="addToCart('Formal White Shirt',499)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="card">
+
+<img src="https://i.ibb.co/DHrPQd5c/Screenshot-20260519-102224-2.jpg">
+
+<div class="card-content">
+
+<h3>Premium Work Shirt</h3>
+
+<div class="price">₹499</div>
+
+<button class="add-btn" onclick="addToCart('Premium Work Shirt',499)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CART ICON -->
+
+<div class="cart-icon" onclick="toggleCart()">
+
+<i class="fas fa-shopping-cart"></i>
+
+<div class="cart-count" id="cart-count">0</div>
+
+</div>
+
+<!-- CART -->
+
+<div class="cart" id="cart">
+
+<h2>Your Cart</h2>
+
+<div id="cart-items"></div>
+
+<div class="total">
+Total: ₹<span id="total">0</span>
+</div>
+
+<form id="orderForm">
+
+<input type="text" id="name" placeholder="Customer Name" required>
+
+<input type="text" id="phone" placeholder="Phone Number" required>
+
+<textarea id="address" placeholder="Address" required></textarea>
+
+<button type="submit" class="send-btn">
+Send Order
+</button>
+
+</form>
+
+</div>
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/919890349378"
+target="_blank">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<!-- EMAILJS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+
+emailjs.init("YOUR_PUBLIC_KEY");
+
+let cart = [];
+
+function toggleCart(){
+document.getElementById('cart').classList.toggle('active');
+}
+
+function addToCart(name, price){
+
+const existing = cart.find(item => item.name === name);
+
+if(existing){
+existing.qty++;
+}else{
+cart.push({
+name,
+price,
+qty:1
+});
+}
+
+updateCart();
+}
+
+function updateCart(){
+
+const cartItems = document.getElementById('cart-items');
+const total = document.getElementById('total');
+const count = document.getElementById('cart-count');
+
+cartItems.innerHTML = "";
+
+let totalPrice = 0;
+let totalCount = 0;
+
+cart.forEach((item,index)=>{
+
+totalPrice += item.price * item.qty;
+totalCount += item.qty;
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<div>
+
+<h4>${item.name}</h4>
+
+<p>₹${item.price}</p>
+
+<div>
+
+<button class="qty-btn" onclick="changeQty(${index},-1)">-</button>
+
+${item.qty}
+
+<button class="qty-btn" onclick="changeQty(${index},1)">+</button>
+
+</div>
+
+</div>
+
+<button class="remove-btn" onclick="removeItem(${index})">
+X
+</button>
+
+</div>
+
+`;
+
+});
+
+total.innerText = totalPrice;
+count.innerText = totalCount;
+
+}
+
+function changeQty(index,change){
+
+cart[index].qty += change;
+
+if(cart[index].qty <= 0){
+cart.splice(index,1);
+}
+
+updateCart();
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+updateCart();
+
+}
+
+document.getElementById('orderForm')
+.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+const customerName =
+document.getElementById('name').value;
+
+const phone =
+document.getElementById('phone').value;
+
+const address =
+document.getElementById('address').value;
+
+const items =
+cart.map(item =>
+`${item.name} x ${item.qty}`
+).join(', ');
+
+const totalAmount =
+document.getElementById('total').innerText;
+
+emailjs.send("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",{
+
+customer_name: customerName,
+phone: phone,
+address: address,
+items: items,
+total: totalAmount,
+to_email:"ankushpatil6688@gmail.com"
+
+})
+
+.then(function(){
+
+alert("Order Sent Successfully!");
+
+cart = [];
+updateCart();
+
+document.getElementById('orderForm').reset();
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
